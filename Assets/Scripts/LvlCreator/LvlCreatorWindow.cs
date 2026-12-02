@@ -1,4 +1,4 @@
-/*using UnityEngine;
+using UnityEngine;
 using UnityEditor;
 using Unity.Cinemachine;
 using System.Collections.Generic;
@@ -150,7 +150,7 @@ public class LvlCreatorWindow : EditorWindow
 
             if (prefab.name == "PortalSetA" || prefab.name == "Pressed" || prefab.name == "PortalSetB" || prefab.name == "Mirror Frame")
             {
-                PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.UserAction);
+              //  PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.UserAction);
                 Debug.Log($"Prefab {prefab.name} desempaquetado");
             }
 
@@ -180,11 +180,11 @@ public class LvlCreatorWindow : EditorWindow
                     Debug.Log("Se cargaron los campos en playerTrans");
                 }
 
-                if (playerMove != null)
+              /*  if (playerMove != null)
                 {
                     playerMove._minimapCameraFollow = ui._minimapCameraFollow;
                     Debug.Log("Se cargaron los campos en playerMove");
-                }
+                }*/
 
                 if (teleport.Length > 0)
                 {
@@ -214,10 +214,10 @@ public class LvlCreatorWindow : EditorWindow
                     light._lightTransform = ui._lightTransform;
                 }
 
-                if (deactivateCollider != null)
+              /*  if (deactivateCollider != null)
                 {
                     deactivateCollider._targetCollider = ui._deactivateCollider;
-                }
+                }*/
 
                 if (flip != null)
                 {
@@ -255,4 +255,3 @@ public class LvlCreatorWindow : EditorWindow
 
 
 }
-*/

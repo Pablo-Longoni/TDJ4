@@ -82,9 +82,7 @@ public class CubeAnimation : MonoBehaviour
 
         if (AudioManager.Instance != null)
         {
-            AudioManager.Instance.soundSource.PlayOneShot(
-                AudioManager.Instance._playerLand
-            );
+            AudioManager.Instance.soundSource.PlayOneShot( AudioManager.Instance._playerLand);
         }
 
         SpawnLandingDust(fallDuration);
