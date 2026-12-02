@@ -101,8 +101,10 @@ public class CameraChange : MonoBehaviour
     {
         _canChange = false;
 
-        if(AudioManager.Instance != null)
+        if (AudioManager.Instance != null)
+        {
             AudioManager.Instance.soundSource.PlayOneShot(AudioManager.Instance._cameraChange);
+        }
 
         if (_isIsometric)
         {        

@@ -56,7 +56,7 @@ public class PlayerGrab : MonoBehaviour
         if (other.CompareTag("Movable"))
         {
             _canGrab = true;
-            MeshRenderer _renderer = other.gameObject.GetComponent<MeshRenderer>();
+            MeshRenderer _renderer = other.gameObject.GetComponentInChildren<MeshRenderer>();
             _renderer.material.color = Color.gray;
         }
     }
@@ -66,7 +66,7 @@ public class PlayerGrab : MonoBehaviour
         if (other.CompareTag("Movable"))
         {
             _canGrab = false;
-            MeshRenderer _renderer = other.gameObject.GetComponent<MeshRenderer>();
+            MeshRenderer _renderer = other.gameObject.GetComponentInChildren<MeshRenderer>();
             _renderer.material.color = Color.white;
         }
     }
@@ -98,7 +98,7 @@ public class PlayerGrab : MonoBehaviour
     void MoveGrabbedObject()
     {
         //  Debug.Log("Move object");
-        MeshRenderer _renderer = _grabbedObject.gameObject.GetComponent<MeshRenderer>();
+        MeshRenderer _renderer = _grabbedObject.gameObject.GetComponentInChildren<MeshRenderer>();
         _renderer.material.color = Color.grey;
         isGrabbed = true;
         Vector3 targetPos = _grabPoint.position;

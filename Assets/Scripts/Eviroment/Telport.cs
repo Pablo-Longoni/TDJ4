@@ -36,7 +36,11 @@ public class Telport : MonoBehaviour
 
     private IEnumerator Teleport(Collider other, PlayerCooldown cooldown)
     {
-        //  AudioManager.Instance.soundSource.PlayOneShot(AudioManager.Instance._teleportPlayer);
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.soundSource.PlayOneShot(AudioManager.Instance._teleportPlayer);
+        }
+
         cooldown.canTeleport = false;
         other.transform.position = _destination.position;
         yield return new WaitForSeconds(cooldownTime);

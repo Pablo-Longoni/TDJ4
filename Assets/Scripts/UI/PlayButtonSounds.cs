@@ -28,26 +28,25 @@ public class PlayButtonSounds : MonoBehaviour, IPointerEnterHandler,
 
     private void PlayHoverSound()
     {
-        if (AudioManager.Instance == null) return;
-
-
         UnityEngine.UI.Button button = GetComponent<UnityEngine.UI.Button>();
 
         if (button != null && !button.interactable) return;
 
-
-        AudioManager.Instance.soundSource.PlayOneShot(AudioManager.Instance._hover);
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.soundSource.PlayOneShot(AudioManager.Instance._hover);
+        }
     }
 
     private void PlayClickSound()
     {
-        if (AudioManager.Instance == null) return;
-
-
         UnityEngine.UI.Button button = GetComponent<UnityEngine.UI.Button>();
 
         if (button != null && !button.interactable) return;
 
-        AudioManager.Instance.soundSource.PlayOneShot(AudioManager.Instance._selected);
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.soundSource.PlayOneShot(AudioManager.Instance._selected);
+        }
     }
 }
