@@ -1,6 +1,6 @@
-
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using TMPro;
 
 public class CameraRotation : MonoBehaviour
@@ -42,8 +42,11 @@ public class CameraRotation : MonoBehaviour
 
         bool isRotating = false;
 
-        // Mouse
-        if (Input.GetMouseButton(0))
+#if UNITY_EDITOR || UNITY_STANDALONE
+        // Mouse (solo PC/Editor): en Android el toque simula el mouse
+        // y haría rotar la cámara al usar el joystick de movimiento.
+        if (Input.GetMouseButton(0) &&
+            (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
         {
             float mouseX = Input.GetAxis("Mouse X");
 
@@ -57,6 +60,7 @@ public class CameraRotation : MonoBehaviour
                 );
             }
         }
+#endif
 
         // Gamepad - Rotación izquierda
         if (Input.GetButton("RotateLeft"))
@@ -80,7 +84,7 @@ public class CameraRotation : MonoBehaviour
             );
         }
 
-        // Joystick
+        // Joystick (Look)
         Vector2 look = _inputReader.LookInput;
 
         if (Mathf.Abs(look.x) > 0.1f)
