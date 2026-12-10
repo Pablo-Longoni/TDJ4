@@ -129,9 +129,6 @@ public class CameraChange : MonoBehaviour
                 if (cube._didRotate)
                 {
                     _playerTransformation.PlayerTransformed();
-
-                    Debug.Log("Transformed + 1 en " + cube.name);
-
                     cube._didRotate = false;
                     break;
                 }
@@ -139,7 +136,6 @@ public class CameraChange : MonoBehaviour
 
             _isometricCamera.Priority = 3;
             _overHeadCamera.Priority = 2;
-
 
             if (_sphere != null)
             {
