@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
@@ -6,132 +7,123 @@ using System.Collections;
 
 public class PlayerTransformation : MonoBehaviour
 {
-    public int _totalTrans = 3;
+    [Header("Flip settings")]
+    public int _totalAmountOfFlips;
     public int _currentTrans = 0;
-    public int _transformUpgrade = 1;
-    public int _restartTrans;
+
+    private int _transformUpgrade = 1;
+
     public CameraChange _cameraChange;
     public TextMeshProUGUI _textTrans;
 
     [Header("Feedback visual")]
-    public Color _normalColor = Color.white;
-    public Color _lastFlipColor = Color.yellow;
-    public Color _zeroFlipColor = Color.red;
+    public Color _threeStarColor = Color.white;
+    public Color _twoStarColor = Color.yellow;
+    public Color _oneStarColor = Color.red;
     public float _pulseScale = 1.3f;
     public float _pulseDuration = 0.2f;
 
     [Header("Feedback sonoro")]
     [SerializeField] private AudioSource _audioSource;
-    [SerializeField] private AudioClip _noFlipsSound;
 
-    private bool _isBlinking = false;
-    private bool _isPulsing = false;
     [SerializeField] public Button _cheatButton;
     private bool _cheatOn = false;
 
+    private bool _isBlinking = false;
+    private bool _isPulsing = false;
+
     private PlayerControls _inputActions;
 
-    void Awake()
+    private void Awake()
     {
         _inputActions = new PlayerControls();
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
         _inputActions.Camera.Enable();
         _inputActions.Camera.CameraFlip.performed += OnCameraFlipPressed;
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
         _inputActions.Camera.CameraFlip.performed -= OnCameraFlipPressed;
         _inputActions.Camera.Disable();
     }
 
-    void Start()
+    private void Start()
     {
-        _restartTrans = _totalTrans;
+        _currentTrans = 0;
         UpdateTransText();
     }
-
-    /*  private void OnCameraFlipPressed(InputAction.CallbackContext context)
-      {
-          if (ChangeScene.IsPaused) return;
-
-          if (_currentTrans < _totalTrans)
-          {
-              _cameraChange._canChange = true;           
-          }
-          else
-          {
-              _cameraChange._canChange = false;
-
-              if (!_isBlinking)
-              {
-                  PlayNoFlipsSound();
-                  StartCoroutine(BlinkText());
-              }
-          }
-      }*/
 
     private void OnCameraFlipPressed(InputAction.CallbackContext context)
     {
         if (ChangeScene.IsPaused) return;
 
-        // La cámara siempre puede cambiar.
+        // Ahora siempre se puede cambiar de cámara.
         _cameraChange._canChange = true;
-
-        // Si no quedan transformaciones, solo mostramos feedback.
-        if (_currentTrans >= _totalTrans)
-        {
-            if (!_isBlinking)
-            {
-                PlayNoFlipsSound();
-                StartCoroutine(BlinkText());
-            }
-        }
     }
 
+    // Ya no existe un límite de rotaciones.
     public bool CanTransform()
     {
-        return _currentTrans < _totalTrans;
+        return true;
     }
 
-    private void PlayNoFlipsSound()
-    {
-        if (_audioSource != null && _noFlipsSound != null)
-        {
-            _audioSource.PlayOneShot(_noFlipsSound);
-        }
-    }
-
+    // Se llama cuando el jugador realiza una rotación válida.
     public void PlayerTransformed()
     {
         _currentTrans++;
+
         UpdateTransText();
     }
 
     private void UpdateTransText()
     {
-        int remaining = _totalTrans - _currentTrans;
-        if (remaining < 0) remaining = 0;
+        _textTrans.text = "Flips: " + _currentTrans;
+        
+        float flipPercentage = (float)_currentTrans / _totalAmountOfFlips;
 
-        _textTrans.text = "Flips: " + remaining;
+        if (flipPercentage <= 1f)
+        {
+            _textTrans.color = _threeStarColor;
+        }
+        else if (flipPercentage <= 1.5f)
+        {
+            _textTrans.color = _twoStarColor;
+        }
+        else 
+        {
+            _textTrans.color = _oneStarColor;
+        }
 
-        if (remaining <= 0)
+        if (_totalAmountOfFlips <= 0)
         {
-            _textTrans.color = _zeroFlipColor;
+            _textTrans.color = _threeStarColor;
         }
-        else if (remaining == 1)
+    }
+
+    public void CheatTransformation()
+    {
+        _cheatOn = !_cheatOn;
+
+        if (_cheatOn)
         {
-            _textTrans.color = _lastFlipColor;
-            if (!_isPulsing)
-                StartCoroutine(PulseText());
+            _totalAmountOfFlips = 1000;
         }
-        else
-        {
-            _textTrans.color = _normalColor;
-        }
+
+        UpdateTransText();
+    }
+
+    public void TransformUpgrade()
+    {
+        _currentTrans -= _transformUpgrade;
+
+        UpdateTransText();
+
+        if (!_isBlinking)
+            StartCoroutine(BlinkText());
     }
 
     IEnumerator BlinkText()
@@ -142,6 +134,7 @@ public class PlayerTransformation : MonoBehaviour
         {
             _textTrans.enabled = false;
             yield return new WaitForSeconds(0.15f);
+
             _textTrans.enabled = true;
             yield return new WaitForSeconds(0.15f);
         }
@@ -152,47 +145,35 @@ public class PlayerTransformation : MonoBehaviour
     IEnumerator PulseText()
     {
         _isPulsing = true;
+
         Vector3 originalScale = _textTrans.transform.localScale;
         Vector3 targetScale = originalScale * _pulseScale;
 
         float t = 0f;
+
         while (t < _pulseDuration)
         {
             t += Time.deltaTime;
-            _textTrans.transform.localScale = Vector3.Lerp(originalScale, targetScale, t / _pulseDuration);
+
+            _textTrans.transform.localScale =
+                Vector3.Lerp(originalScale, targetScale, t / _pulseDuration);
+
             yield return null;
         }
 
         t = 0f;
+
         while (t < _pulseDuration)
         {
             t += Time.deltaTime;
-            _textTrans.transform.localScale = Vector3.Lerp(targetScale, originalScale, t / _pulseDuration);
+
+            _textTrans.transform.localScale =
+                Vector3.Lerp(targetScale, originalScale, t / _pulseDuration);
+
             yield return null;
         }
 
         _textTrans.transform.localScale = originalScale;
         _isPulsing = false;
-    }
-
-    public void CheatTransformation()
-    {
-        _cheatOn = !_cheatOn;
-        if (_cheatOn)
-        {
-            _totalTrans = 1000;
-        }
-        else
-        {
-            _totalTrans = _restartTrans;
-        }
-        UpdateTransText();
-    }
-
-    public void TransformUpgrade()
-    {
-        _totalTrans = _totalTrans + _transformUpgrade;
-        UpdateTransText();
-        StartCoroutine(BlinkText());
     }
 }

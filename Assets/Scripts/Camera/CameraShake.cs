@@ -23,7 +23,6 @@ public class CameraShake : MonoBehaviour
     {
         _noise.AmplitudeGain = amplitude;
         _noise.FrequencyGain = frequency;
-        Debug.Log("Camera shake");
         yield return new WaitForSeconds(duration);
 
         _noise.AmplitudeGain = 0;

@@ -131,8 +131,6 @@ public class CubeAnimation : MonoBehaviour
         canStretchAndSquash = false;
 
         StartCoroutine(ScaleObject(_cube, Vector3.zero, duration) );
-
-        Debug.Log("EnterPortalAnim");
     }
 
     private IEnumerator ScaleObject(
