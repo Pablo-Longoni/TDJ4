@@ -11,7 +11,7 @@ public class PlayerTransformation : MonoBehaviour
     public int _totalAmountOfFlips;
     public int _currentTrans = 0;
 
-    [SerializeField] private int _transformUpgrade = 1;
+    private int _transformUpgrade = 1;
 
     public CameraChange _cameraChange;
     public TextMeshProUGUI _textTrans;
@@ -118,7 +118,7 @@ public class PlayerTransformation : MonoBehaviour
 
     public void TransformUpgrade()
     {
-        _totalAmountOfFlips += _transformUpgrade;
+        _currentTrans -= _transformUpgrade;
 
         UpdateTransText();
 
