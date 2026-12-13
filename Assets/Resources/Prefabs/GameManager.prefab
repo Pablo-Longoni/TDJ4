@@ -222,6 +222,7 @@ GameObject:
   - component: {fileID: 6063771657278128886}
   - component: {fileID: 979236741928657784}
   - component: {fileID: 2457446999334026253}
+  - component: {fileID: 952741070759621408}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -267,6 +268,7 @@ MonoBehaviour:
   _uiInGame: {fileID: 0}
   _blur: {fileID: 2715947594325568907}
   isCredits: 0
+  _starsSystem: {fileID: 952741070759621408}
 --- !u!114 &979236741928657784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -392,6 +394,24 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &952741070759621408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4255393980352114731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7631af5466915b8498065c8039f9f535, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _flipsUsed: {fileID: 0}
+  _twoStarsThreshold: 0.5
+  _earnedStars: 0
+  _unlockAmountStage2: 0
+  _unlockAmountStage3: 0
+  _unlockAmountStage4: 0
 --- !u!1 &7259040285710432710
 GameObject:
   m_ObjectHideFlags: 0

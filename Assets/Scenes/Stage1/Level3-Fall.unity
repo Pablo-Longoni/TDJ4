@@ -4400,6 +4400,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 794171907680762304, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+      propertyPath: _playerGrab
+      value: 
+      objectReference: {fileID: 1608187203}
+    - target: {fileID: 794171907680762304, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
       propertyPath: inputReader
       value: 
       objectReference: {fileID: 1973510689}
@@ -4426,7 +4430,7 @@ PrefabInstance:
     - target: {fileID: 4023019975840672093, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
       propertyPath: _cameraChange
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 443625672}
     - target: {fileID: 4154366200998034669, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.5
@@ -32204,6 +32208,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1606696906}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1608187203 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8695880744436238994, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+  m_PrefabInstance: {fileID: 276210909}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59eb192f8e0abbe42a0c266068f1e1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1609660241
 GameObject:
   m_ObjectHideFlags: 0
@@ -33661,17 +33676,17 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1684361714}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8fce5eba5bc2ab44daa042a9b1b45df0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _shouldRotate: 0
+  _shouldRotate: 1
   _rotationTurn: 90
-  _canRotate: 0
+  _canRotate: 1
   _rotateCooldown: 0.7
   _isInCooldown: 0
-  _cameraChange: {fileID: 0}
+  _cameraChange: {fileID: 443625672}
   _didRotate: 0
   isChildCube: 0
   _outlineProperty: _OutlineScale

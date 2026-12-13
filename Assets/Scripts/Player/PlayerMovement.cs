@@ -43,7 +43,7 @@ public class PlayerMovement : MonoBehaviour
 
         CheckCurrentCube();
 
-        if (!_cameraChange._isIsometric && _currentCube._canRotate && _playerTransformation.CanTransform())
+        if (!_cameraChange._isIsometric && _currentCube._canRotate/* && _playerTransformation.CanTransform()*/)
         {
             Rotating();
         }

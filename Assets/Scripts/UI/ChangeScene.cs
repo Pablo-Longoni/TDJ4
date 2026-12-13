@@ -29,6 +29,9 @@ public class ChangeScene : MonoBehaviour
     [SerializeField] private HideUI _uiInGame;
     [SerializeField] private Volume _blur;
     public bool isCredits = false;
+
+    // star system
+    [SerializeField] private StarSystem _starsSystem;
     void Awake()
     {
         _inputActions = new PlayerControls();
@@ -171,17 +174,25 @@ public class ChangeScene : MonoBehaviour
 
     public void NextLevel()
     {
+        _starsSystem.GiveStars();
+
         int currentLevel = PlayerPrefs.GetInt("CurrentLevel", 0);
         int unlockedLevels = PlayerPrefs.GetInt("UnlockedLevels", 0);
 
-        Debug.Log("UnlockedLevels: " + unlockedLevels + " | CurrentLevel: " + currentLevel);
+        // Restamos 1 porque los botones empiezan en índice 0.
+        int levelToUnlock = currentLevel - 1;
 
-        if (currentLevel >= unlockedLevels)
+        Debug.Log("UnlockedLevels: " + unlockedLevels +
+                  " | CurrentLevel: " + currentLevel);
+
+        if (levelToUnlock > unlockedLevels)
         {
-            unlockedLevels++;
+            unlockedLevels = levelToUnlock;
+
             PlayerPrefs.SetInt("UnlockedLevels", unlockedLevels);
             PlayerPrefs.Save();
-            Debug.Log("Nuevo nivel desbloqueado: " + unlockedLevels);
+
+            Debug.Log("Nuevo nivel desbloqueado: " + (unlockedLevels + 1));
         }
 
         // Actualizar CurrentLevel al siguiente
@@ -192,6 +203,7 @@ public class ChangeScene : MonoBehaviour
         string currentSceneName = SceneManager.GetActiveScene().name;
         StartCoroutine(SceneLoad(nextLevel));
         Time.timeScale = 1f;
+
     }
 
     public IEnumerator SceneLoad(int sceneIndex)
@@ -250,7 +262,8 @@ public class ChangeScene : MonoBehaviour
 
     public void NextLvl()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        //   SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        NextLevel();
     }
 
     public void PreviousLvl()

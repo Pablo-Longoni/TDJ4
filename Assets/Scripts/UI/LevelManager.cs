@@ -8,6 +8,15 @@ public class LevelManager : MonoBehaviour
     public static int _unlockedLevels;
     public Button[] _levelButtons;
 
+    [Header("Level group blockers")]
+    [SerializeField] private GameObject _groupBlocker2;
+    [SerializeField] private GameObject _groupBlocker3;
+    [SerializeField] private GameObject _groupBlocker4;
+
+    [Header("Amount to unlock groups")]
+    [SerializeField] private int _amountForGroup2;
+    [SerializeField] private int _amountForGroup3;
+    [SerializeField] private int _amountForGroup4;
 
     public void onClickLevel(int level)
     {
@@ -20,8 +29,10 @@ public class LevelManager : MonoBehaviour
 
     void Start()
     {
+
         _unlockedLevels = PlayerPrefs.GetInt("UnlockedLevels", 0);
         Debug.Log("Unlocked levels al iniciar: " + _unlockedLevels);
+        UnlockGroup();
 
         for (int i = 0; i < _levelButtons.Length; i++)
         {
@@ -50,6 +61,31 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    private void UnlockGroup()
+    {
+        int totalStars = StarSystem.GetTotalStars();
+
+        if (totalStars >= _amountForGroup2)
+        {
+            _groupBlocker2.SetActive(false);
+            Debug.Log("Unlocked only group 2, total stars are: " + totalStars);
+        }
+
+        if(totalStars >= _amountForGroup3)
+        {
+            _groupBlocker2.SetActive(false);
+            _groupBlocker3.SetActive(false);
+            Debug.Log("Unlocked only group 2 and 3, total stars are: " + totalStars);
+        }
+
+         if( totalStars >= _amountForGroup4)
+        {
+            _groupBlocker2.SetActive(false);
+            _groupBlocker3.SetActive(false);
+            _groupBlocker4.SetActive(false);
+            Debug.Log("Unlocked only group 2, 3 and 4, total stars are: " + totalStars);
+        }
+    }
     void Update()
     {
         if (Input.GetKeyUp(KeyCode.P))
