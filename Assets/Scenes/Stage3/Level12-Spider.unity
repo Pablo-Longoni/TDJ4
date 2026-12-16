@@ -274,6 +274,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 169582880}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 169582885}
   m_SourcePrefab: {fileID: 100100000, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
 --- !u!1 &169582879 stripped
 GameObject:
@@ -333,6 +336,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
   m_PrefabInstance: {fileID: 169582878}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &169582885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 169582879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cabea4ff77780464aa0bc6a5a0a5ac65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rb: {fileID: 169582881}
+  _groundCheck: {fileID: 765045208}
+  _playerGrab: {fileID: 765045210}
+  _limit: -70
+  _collisions: []
+  _killLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _groundRadius: 0.2
 --- !u!4 &240447785 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8121727958395544542, guid: cfae6216c7f0b6840a18053f1fdda879, type: 3}
@@ -942,26 +969,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1983e099aaf36b247bb377d0690e9485, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cameraChange: {fileID: 716789543}
-  _player: {fileID: 866019156}
-  _cubeAnimation: {fileID: 866019170}
-  moveSpeed: 30
+  _portal: {fileID: 437051205}
   _target: {fileID: 437051204}
-  _audioManager: {fileID: 0}
+  _portalCollider: {fileID: 0}
   _cameraShake: {fileID: 914411328}
   _cameraZoom: {fileID: 914411326}
-  _particleEnterPortal: {fileID: 5524093168543364261, guid: 7891dcc2dcf95fa46824bde62249a939, type: 3}
-  _portal: {fileID: 437051205}
-  _originalSize: 35
+  _cameraChange: {fileID: 716789543}
   _zoomChange: -20
   zoomDuration: 1.5
-  _originalPos: {x: 0, y: 0, z: 0}
   _moveDistance: 200
   _cinemachineCamera: {fileID: 1454386510}
   _minZoom: 5
   _maxZoom: 45
-  _rb: {fileID: 0}
-  levitateDistance: 2
+  _offSetPlayerEnter: {x: 0, y: 2, z: 0}
+  _player: {fileID: 866019156}
+  _cubeAnimation: {fileID: 866019170}
+  moveSpeed: 30
+  _particleEnterPortal: {fileID: 5524093168543364261, guid: 7891dcc2dcf95fa46824bde62249a939, type: 3}
   vibrationIntensity: 0.8
   vibrationDuration: 2
 --- !u!65 &437051207
@@ -1534,7 +1558,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rotationSpeed: 360
   _cameraChange: {fileID: 716789543}
-  inputReader: {fileID: 0}
+  _inputReader: {fileID: 0}
+  mouseDragSensitivity: 5
   dragTutorial: {fileID: 0}
   tutorialDuration: 2
 --- !u!114 &716789543
@@ -1553,16 +1578,17 @@ MonoBehaviour:
   _overHeadCamera: {fileID: 307989635}
   _cinematicCamera: {fileID: 1454386510}
   _mainCamera: {fileID: 330585545}
+  _cameraRotation: {fileID: 716789542}
   _isIsometric: 1
   _canChange: 1
   _cinematicPlaying: 1
-  _cameraRotation: {fileID: 716789542}
   _playerTransformation: {fileID: 866019152}
   _changeScene: {fileID: 1436603531}
-  currentState: 0
+  _sphere: {fileID: 0}
+  _scaleAmount: 650
   _holdTimer: 0
   _holdDuration: 0
-  _cubeRotation: []
+  currentState: 0
 --- !u!1001 &718837110
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1778,6 +1804,17 @@ Rigidbody:
   m_CorrespondingSourceObject: {fileID: 4144408163263340941, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
   m_PrefabInstance: {fileID: 765045206}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &765045210 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8695880744436238994, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+  m_PrefabInstance: {fileID: 765045206}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59eb192f8e0abbe42a0c266068f1e1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

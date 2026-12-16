@@ -840,12 +840,14 @@ MonoBehaviour:
   _rotationTurn: 180
   _canRotate: 1
   _rotateCooldown: 2
-  _pivotPoint: {fileID: 0}
-  _audioManager: {fileID: 0}
   _isInCooldown: 0
   _cameraChange: {fileID: 1158862570}
   _didRotate: 0
   isChildCube: 0
+  _outlineProperty: _OutlineScale
+  _outlineOnValue: 1.03
+  _outlineOffValue: 0
+  _pivotPoint: {fileID: 0}
 --- !u!64 &505706784
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2278,16 +2280,17 @@ MonoBehaviour:
   _overHeadCamera: {fileID: 459557586}
   _cinematicCamera: {fileID: 1006480961}
   _mainCamera: {fileID: 1871974477}
+  _cameraRotation: {fileID: 1158862571}
   _isIsometric: 1
   _canChange: 1
   _cinematicPlaying: 1
-  _cameraRotation: {fileID: 1158862571}
   _playerTransformation: {fileID: 1355296135}
   _changeScene: {fileID: 843703532}
-  currentState: 0
+  _sphere: {fileID: 0}
+  _scaleAmount: 650
   _holdTimer: 0
   _holdDuration: 0
-  _cubeRotation: []
+  currentState: 0
 --- !u!114 &1158862571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2302,7 +2305,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rotationSpeed: 360
   _cameraChange: {fileID: 1158862570}
-  inputReader: {fileID: 0}
+  _inputReader: {fileID: 0}
+  mouseDragSensitivity: 5
   dragTutorial: {fileID: 0}
   tutorialDuration: 2
 --- !u!1001 &1195440977
@@ -5349,6 +5353,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6839607388747466390}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6839607388747466391}
   m_SourcePrefab: {fileID: 100100000, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
 --- !u!4 &3904804638875607558 stripped
 Transform:
@@ -5753,6 +5760,30 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.021405809, y: 0.021642614, z: 0.022637889}
   m_Center: {x: -0.00014035217, y: -0.0003239037, z: 0.00013188223}
+--- !u!114 &6839607388747466391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3904804638875607559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cabea4ff77780464aa0bc6a5a0a5ac65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rb: {fileID: 93436860273142629}
+  _groundCheck: {fileID: 1355296137}
+  _playerGrab: {fileID: 1769530696}
+  _limit: -70
+  _collisions: []
+  _killLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _groundRadius: 0.2
 --- !u!212 &7491446120908627889
 SpriteRenderer:
   m_ObjectHideFlags: 0

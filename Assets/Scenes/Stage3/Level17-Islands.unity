@@ -13487,6 +13487,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8695880744436238994, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+      propertyPath: _playerRoot
+      value: 
+      objectReference: {fileID: 1162396411}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -87793,6 +87797,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2018824044}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2018824049}
   m_SourcePrefab: {fileID: 100100000, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
 --- !u!1 &2018824043 stripped
 GameObject:
@@ -87818,8 +87825,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.021405809, y: 0.021642614, z: 0.022637889}
-  m_Center: {x: -0.00014035217, y: -0.0003239037, z: 0.00013188223}
+  m_Size: {x: 0.021405809, y: 0.021642614, z: 0.032685384}
+  m_Center: {x: -0.00014035188, y: -0.0003239034, z: -0.004891855}
 --- !u!54 &2018824045
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -87852,6 +87859,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
   m_PrefabInstance: {fileID: 2018824042}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2018824049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018824043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cabea4ff77780464aa0bc6a5a0a5ac65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rb: {fileID: 2018824045}
+  _groundCheck: {fileID: 597971775}
+  _playerGrab: {fileID: 1162396414}
+  _limit: -70
+  _collisions: []
+  _killLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _groundRadius: 0.2
 --- !u!1001 &2041042180
 PrefabInstance:
   m_ObjectHideFlags: 0
