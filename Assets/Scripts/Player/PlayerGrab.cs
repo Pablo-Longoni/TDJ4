@@ -16,11 +16,11 @@ public class PlayerGrab : MonoBehaviour
     private PlayerInputReader _input;
     private bool _grabButtonHandled = false;
 
-    // Colliders de la piedra mientras está agarrada (se vuelven trigger)
+    
     private Collider[] _heldCols;
     private bool[] _heldColsWasTrigger;
 
-    // Piedras a las que ya se les ignoró la colisión con el jugador
+    
     private readonly HashSet<GameObject> _registeredMovables = new HashSet<GameObject>();
 
     [SerializeField] private PlayerAnimationController _playerAnimator;
@@ -34,7 +34,7 @@ public class PlayerGrab : MonoBehaviour
 
     private void Start()
     {
-        // Registrar todas las piedras que ya existen en la escena
+        
         foreach (GameObject movable in GameObject.FindGameObjectsWithTag("Movable"))
         {
             RegisterMovable(movable);
@@ -45,7 +45,9 @@ public class PlayerGrab : MonoBehaviour
     {
         if (_input == null) return;
 
-        bool grabInput = _input.GrabPressed || Input.GetKeyDown(KeyCode.F);
+        
+        bool grabInput = _input.GrabPressed ||
+            (InputPermissions.IsAllowed(GameInput.Grab) && Input.GetKeyDown(KeyCode.F));
 
         if (grabInput)
         {
@@ -74,7 +76,7 @@ public class PlayerGrab : MonoBehaviour
     {
         if (other.CompareTag("Movable"))
         {
-            // Por si la piedra se creó después (respawn, instanciada, etc.)
+            
             RegisterMovable(other.attachedRigidbody != null ? other.attachedRigidbody.gameObject : other.gameObject);
 
             _canGrab = true;
@@ -93,8 +95,7 @@ public class PlayerGrab : MonoBehaviour
         }
     }
 
-    // Hace que los colliders SÓLIDOS del jugador atraviesen la piedra.
-    // Los triggers del jugador (detección de agarre) no se tocan.
+    
     public void RegisterMovable(GameObject movable)
     {
         if (movable == null || _registeredMovables.Contains(movable)) return;
@@ -136,10 +137,13 @@ public class PlayerGrab : MonoBehaviour
                     _grabbedRb.constraints = RigidbodyConstraints.None;
                 }
 
-                // La piedra agarrada no debe empujar ni chocar con nada
+                
                 MakeHeldCollidersTrigger();
 
                 isGrabbed = true;
+
+                
+                InputPermissions.NotifyUsed(GameInput.Grab);
                 break;
             }
         }
@@ -153,7 +157,7 @@ public class PlayerGrab : MonoBehaviour
         _grabbedObject.transform.position = _grabPoint.position;
     }
 
-    // Público para poder soltar el objeto desde otros scripts (portal, respawn)
+    
     public void Release()
     {
         if (_grabbedObject == null) return;

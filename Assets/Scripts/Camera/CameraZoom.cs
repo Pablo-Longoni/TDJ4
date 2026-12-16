@@ -1,4 +1,3 @@
-
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -23,15 +22,17 @@ public class CameraZoom : MonoBehaviour
     private void Start()
     {
         _zoomSpeed = PlayerPrefs.GetFloat("ZoomSpeed", 160);
-      //  Debug.Log("Zoom: "+  _zoomSpeed);
     }
 
     void Update()
     {
         if (_input == null) return;
 
-        bool zoomIn = _input.ZoomInHeld || Input.mouseScrollDelta.y > 0f;
-        bool zoomOut = _input.ZoomOutHeld || Input.mouseScrollDelta.y < 0f;
+        
+        bool zoomAllowed = InputPermissions.IsAllowed(GameInput.Zoom);
+
+        bool zoomIn = zoomAllowed && (_input.ZoomInHeld || Input.mouseScrollDelta.y > 0f);
+        bool zoomOut = zoomAllowed && (_input.ZoomOutHeld || Input.mouseScrollDelta.y < 0f);
 
         if (zoomIn)
         {
