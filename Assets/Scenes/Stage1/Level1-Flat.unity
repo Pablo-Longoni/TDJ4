@@ -574,6 +574,7 @@ GameObject:
   - component: {fileID: 526558170}
   - component: {fileID: 526558169}
   - component: {fileID: 526558171}
+  - component: {fileID: 526558172}
   m_Layer: 5
   m_Name: TutorialText
   m_TagString: Untagged
@@ -620,7 +621,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Use 'W' 'A' 'S' 'D' - 'L3' to reach the portal
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
   m_sharedMaterial: {fileID: 4262685260217511795, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
@@ -715,6 +716,21 @@ MonoBehaviour:
   playerInputReader: {fileID: 1006522905}
   tiempoParaMostrar: 1
   tiempoParaOcultar: 2
+--- !u!114 &526558172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526558167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21ad56570a972174288e3b92ae92c914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _keyboardMouseText: Use 'W' 'A' 'S' 'D' to reach the portal
+  _gamepadText: Use 'L3' to reach the portal
+  _playStationText: 
 --- !u!1 &568825767
 GameObject:
   m_ObjectHideFlags: 0
