@@ -574,6 +574,7 @@ GameObject:
   - component: {fileID: 526558170}
   - component: {fileID: 526558169}
   - component: {fileID: 526558171}
+  - component: {fileID: 526558172}
   m_Layer: 5
   m_Name: TutorialText
   m_TagString: Untagged
@@ -620,7 +621,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Use 'W' 'A' 'S' 'D' - 'L3' to reach the portal
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
   m_sharedMaterial: {fileID: 4262685260217511795, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
@@ -715,6 +716,21 @@ MonoBehaviour:
   playerInputReader: {fileID: 1006522905}
   tiempoParaMostrar: 1
   tiempoParaOcultar: 2
+--- !u!114 &526558172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526558167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21ad56570a972174288e3b92ae92c914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _keyboardMouseText: Use 'W' 'A' 'S' 'D' to reach the portal
+  _gamepadText: Use 'L3' to reach the portal
+  _playStationText: 
 --- !u!1 &568825767
 GameObject:
   m_ObjectHideFlags: 0
@@ -1611,6 +1627,56 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1720090813
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1720090815}
+  - component: {fileID: 1720090814}
+  m_Layer: 0
+  m_Name: InputRestriction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1720090814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720090813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfb13af468b158740af9c3d7016a2013, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _initialAllowed: 1
+  _completionInput: 0
+  _unlockAfter: 0
+  _onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &1720090815
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720090813}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -78.5, y: 83.9, z: -82.21177}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14614,3 +14680,4 @@ SceneRoots:
   - {fileID: 263199525}
   - {fileID: 458575228}
   - {fileID: 4767454535569540213}
+  - {fileID: 1720090815}

@@ -1,9 +1,6 @@
 using System.Collections;
 using UnityEngine;
-/*using Unity.VisualScripting;
-using static UnityEditor.Experimental.GraphView.GraphView;
-using System.Runtime.CompilerServices;
-using Unity.Cinemachine;*/
+
 public class Telport : MonoBehaviour
 {
     [SerializeField] public Transform _destination;
@@ -14,23 +11,44 @@ public class Telport : MonoBehaviour
     [SerializeField] public CameraShake _cameraShake;
     [SerializeField] public AudioManager _audioManager;
 
+    private Collider _portalCollider;
+    private bool _lastGrabbedState;
+
+    private void Awake()
+    {
+        _portalCollider = GetComponent<Collider>();
+    }
+
+    private void Start()
+    {
+        ApplyState(_playerGrab.isGrabbed);
+    }
+
+    private void Update()
+    {
+        // Solo cambia el collider cuando el estado realmente cambia
+        if (_playerGrab.isGrabbed != _lastGrabbedState)
+        {
+            ApplyState(_playerGrab.isGrabbed);
+        }
+    }
+
+    // Con cubo = collider sólido (pared). Sin cubo = trigger (teletransporta).
+    private void ApplyState(bool grabbed)
+    {
+        _lastGrabbedState = grabbed;
+        _portalCollider.isTrigger = !grabbed;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
+        if (!other.CompareTag("Player") || _playerGrab.isGrabbed) return;
 
-        if (other.CompareTag("Player") && _playerGrab.isGrabbed == false)
+        PlayerCooldown cooldown = other.GetComponent<PlayerCooldown>();
+        if (cooldown != null && cooldown.canTeleport)
         {
-            PlayerCooldown cooldown = other.GetComponent<PlayerCooldown>();
-            if (cooldown != null && cooldown.canTeleport)
-            {
-                StartCoroutine(Teleport(other, cooldown));
-                _cameraShake.Shake(0.5f, 0.5f, 0.5f);
-                //  StartCoroutine(MovePlayerToPortal(other.transform, cooldown));
-            }
-        }
-        else
-        {
-            //  _cameraShake.Shake(0.5f, 0.5f, 0.5f);
-            Debug.Log("soltaa el cubooo");
+            StartCoroutine(Teleport(other, cooldown));
+            _cameraShake.Shake(0.5f, 0.5f, 0.5f);
         }
     }
 
@@ -46,25 +64,17 @@ public class Telport : MonoBehaviour
         yield return new WaitForSeconds(cooldownTime);
         cooldown.canTeleport = true;
     }
-    /*   private void OnTriggerExit(Collider other)
-       {
-           if (other.CompareTag("Player"))
-           {
-               PlayerCooldown cooldown = other.GetComponent<PlayerCooldown>();
-               if (cooldown != null)
-                   cooldown.canTeleport = true;
-           }
-       }*/
+
     private IEnumerator MovePlayerToPortal(Transform playerTransform, PlayerCooldown cooldown)
     {
         _playerGrab.enabled = false;
         cooldown.canTeleport = false;
 
-        // 1. Mover al jugador hacia el centro del portal (posici�n del collider)
+        // 1. Mover al jugador hacia el centro del portal
         Vector3 startPos = playerTransform.position;
         Vector3 targetPos = transform.position;
         float timeElapsed = 0f;
-        float moveDuration = 0.7f; // tiempo para llegar al portal
+        float moveDuration = 0.7f;
 
         _cubeAnimation.EnterPortalAnim(0.15f);
         while (timeElapsed < moveDuration)
@@ -73,7 +83,8 @@ public class Telport : MonoBehaviour
             playerTransform.position = Vector3.Lerp(startPos, targetPos, timeElapsed / moveDuration);
             yield return null;
         }
-        // 2 Teletransportar
+
+        // 2. Teletransportar
         playerTransform.position = _destination.position;
         _cubeAnimation.ExitPortalAnim();
         yield return new WaitForSeconds(cooldownTime);

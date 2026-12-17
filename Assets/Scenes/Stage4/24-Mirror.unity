@@ -12634,7 +12634,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4247403456274863541, guid: 89bb63dc2ed98714297cbd2a538b1c26, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1944801923}
   m_SourcePrefab: {fileID: 100100000, guid: 89bb63dc2ed98714297cbd2a538b1c26, type: 3}
 --- !u!4 &536036527 stripped
 Transform:
@@ -14217,6 +14220,40 @@ Transform:
   - {fileID: 1821288860}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1944801919 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4247403456274863541, guid: 89bb63dc2ed98714297cbd2a538b1c26, type: 3}
+  m_PrefabInstance: {fileID: 536036526}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &1944801922 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 93436860146311556, guid: 89bb63dc2ed98714297cbd2a538b1c26, type: 3}
+  m_PrefabInstance: {fileID: 536036526}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1944801923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944801919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cabea4ff77780464aa0bc6a5a0a5ac65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rb: {fileID: 1944801922}
+  _groundCheck: {fileID: 1808334311}
+  _playerGrab: {fileID: 1977524585}
+  _limit: -70
+  _collisions: []
+  _killLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _groundRadius: 0.2
 --- !u!114 &1977524578 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4023019975840672093, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
@@ -14237,6 +14274,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 447545b575e322645b2f662d7fb6fd1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1977524585 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8695880744436238994, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+  m_PrefabInstance: {fileID: 1808334309}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59eb192f8e0abbe42a0c266068f1e1bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807

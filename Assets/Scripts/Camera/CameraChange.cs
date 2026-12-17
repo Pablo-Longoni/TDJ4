@@ -73,7 +73,12 @@ public class CameraChange : MonoBehaviour
 
             case SpaceBarState.Playing:
                 if (_input.CameraFlipTriggered && _canChange)
+                {
                     ChangeCamera();
+
+                    
+                    InputPermissions.NotifyUsed(GameInput.CameraFlip);
+                }
                 break;
         }
 
@@ -85,9 +90,7 @@ public class CameraChange : MonoBehaviour
 
     void LateUpdate()
     {
-        // Se resetean los flags recién acá, después de que TODOS los
-        // Update() de la escena ya los leyeron, para evitar que el orden
-        // de ejecución entre scripts borre un flag antes de que se use.
+        
         if (_input == null) return;
 
         _input.ResetFlags();
@@ -161,15 +164,15 @@ public class CameraChange : MonoBehaviour
         _cameraBrain.ActiveVirtualCamera.Name == _cinematicCamera.Name
     );
 
-        // Esperar a que ya no sea la cámara activa
+        
         yield return new WaitUntil(() =>
             _cameraBrain.ActiveVirtualCamera.Name != _cinematicCamera.Name
         );
 
-        // Esperar a que termine el blend (esto es lo que te faltaba)
+        
         yield return new WaitUntil(() => !_cameraBrain.IsBlending);
 
-        // Recién ahora cambia de estado
+        
         currentState = SpaceBarState.Playing;
         _cameraBrain.DefaultBlend.Time = 1;
         _cinematicPlaying = false;
