@@ -7730,6 +7730,56 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 433821905}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &434506529
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 434506531}
+  - component: {fileID: 434506530}
+  m_Layer: 0
+  m_Name: InputRestriction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &434506530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434506529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfb13af468b158740af9c3d7016a2013, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _initialAllowed: 8
+  _completionInput: 8
+  _unlockAfter: 1
+  _onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &434506531
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434506529}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -78.5, y: 83.9, z: -82.21177}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &438611466
 GameObject:
   m_ObjectHideFlags: 0
@@ -15525,6 +15575,7 @@ GameObject:
   - component: {fileID: 833487892}
   - component: {fileID: 833487891}
   - component: {fileID: 833487890}
+  - component: {fileID: 833487893}
   m_Layer: 5
   m_Name: TutorialCamera
   m_TagString: Untagged
@@ -15552,7 +15603,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press 'R3' - 'LEFT click' and Drag to rotate the camera
+  m_text: 'Press ''R3'' - '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
   m_sharedMaterial: {fileID: 4262685260217511795, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
@@ -15650,6 +15701,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 200}
   m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &833487893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 833487889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21ad56570a972174288e3b92ae92c914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _keyboardMouseText: Press 'Left click' and Drag to rotate the camera
+  _gamepadText: Use 'R3' to rotate the camera
+  _playStationText: 
 --- !u!1 &837218097
 GameObject:
   m_ObjectHideFlags: 0
@@ -43518,3 +43584,4 @@ SceneRoots:
   - {fileID: 276210909}
   - {fileID: 1973510688}
   - {fileID: 7603462782485638923}
+  - {fileID: 434506531}

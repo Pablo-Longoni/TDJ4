@@ -28,7 +28,8 @@ public class CameraRotation : MonoBehaviour
 
         if (dragTutorial != null)
         {
-            dragTutorial.gameObject.SetActive(true);
+            
+            dragTutorial.gameObject.SetActive(InputPermissions.IsAllowed(GameInput.CameraRotate));
         }
     }
 
@@ -37,8 +38,11 @@ public class CameraRotation : MonoBehaviour
         if (!_cameraChange._isIsometric)
             return;
 
-        bool isRotating = false;
+        
+        if (!InputPermissions.IsAllowed(GameInput.CameraRotate))
+            return;
 
+        bool isRotating = false;
 
         if (Input.GetMouseButton(0))
         {
@@ -59,7 +63,6 @@ public class CameraRotation : MonoBehaviour
             transform.Rotate(Vector3.up, -_rotationSpeed * Time.deltaTime);
         }
 
-
         if (Input.GetButton("RotateRight"))
         {
             isRotating = true;
@@ -67,20 +70,29 @@ public class CameraRotation : MonoBehaviour
             transform.Rotate(Vector3.up, _rotationSpeed * Time.deltaTime);
         }
 
-        Vector2 look = _inputReader.LookInput;
-
-        if (Mathf.Abs(look.x) > 0.1f)
+        if (_inputReader != null)
         {
-            isRotating = true;
+            Vector2 look = _inputReader.LookInput;
 
-            transform.Rotate(Vector3.up, look.x * _rotationSpeed * Time.deltaTime);
+            if (Mathf.Abs(look.x) > 0.1f)
+            {
+                isRotating = true;
+
+                transform.Rotate(Vector3.up, look.x * _rotationSpeed * Time.deltaTime);
+            }
         }
 
-        if (isRotating && !rotationDetected)
+        if (isRotating)
         {
-            rotationDetected = true;
+            
+            InputPermissions.NotifyUsed(GameInput.CameraRotate);
 
-            StartCoroutine(HideDragTutorial());
+            if (!rotationDetected)
+            {
+                rotationDetected = true;
+
+                StartCoroutine(HideDragTutorial());
+            }
         }
     }
 

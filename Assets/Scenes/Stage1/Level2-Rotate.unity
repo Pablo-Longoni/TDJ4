@@ -524,6 +524,7 @@ GameObject:
   - component: {fileID: 659182285}
   - component: {fileID: 659182287}
   - component: {fileID: 659182286}
+  - component: {fileID: 659182288}
   m_Layer: 5
   m_Name: TutorialCamera2
   m_TagString: Untagged
@@ -570,7 +571,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press 'SPACE' to switch to isometric perspective
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
   m_sharedMaterial: {fileID: -8857897507941539270, guid: 9810f0f2054b1694f9db8f1da06f8366, type: 2}
@@ -649,6 +650,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 659182284}
   m_CullTransparentMesh: 1
+--- !u!114 &659182288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 659182284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21ad56570a972174288e3b92ae92c914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _keyboardMouseText: Press 'SPACE' to switch to isometric perspective
+  _gamepadText: Press 'South Button' to switch to isometric perspective
+  _playStationText: 
 --- !u!1 &743633092 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3765178271566088681, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
@@ -1462,6 +1478,7 @@ GameObject:
   - component: {fileID: 1386521158}
   - component: {fileID: 1386521161}
   - component: {fileID: 1386521160}
+  - component: {fileID: 1386521162}
   m_Layer: 5
   m_Name: TutorialCamera
   m_TagString: Untagged
@@ -1508,7 +1525,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press 'SPACE' - 'South Button'        to switch into topdown perspective
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
   m_sharedMaterial: {fileID: 4262685260217511795, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
@@ -1587,6 +1604,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1386521157}
   m_CullTransparentMesh: 1
+--- !u!114 &1386521162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386521157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21ad56570a972174288e3b92ae92c914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _keyboardMouseText: Press 'SPACE' to switch into topdown perspective
+  _gamepadText: Press 'South Button' to switch into topdown perspective
+  _playStationText: 
 --- !u!4 &1485691220 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2960619319978447135, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
@@ -1876,6 +1908,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1814105143
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1814105145}
+  - component: {fileID: 1814105144}
+  m_Layer: 0
+  m_Name: InputRestriction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1814105144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814105143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfb13af468b158740af9c3d7016a2013, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _initialAllowed: 4
+  _completionInput: 4
+  _unlockAfter: 1
+  _onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &1814105145
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814105143}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -78.5, y: 83.9, z: -82.21177}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1954209445
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1966,6 +2048,7 @@ GameObject:
   - component: {fileID: 2030879433}
   - component: {fileID: 2030879435}
   - component: {fileID: 2030879434}
+  - component: {fileID: 2030879436}
   m_Layer: 5
   m_Name: RotateFigure
   m_TagString: Untagged
@@ -2012,7 +2095,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotate with 'W' 'A' 'S' 'D'  'L3'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
   m_sharedMaterial: {fileID: -8857897507941539270, guid: 9810f0f2054b1694f9db8f1da06f8366, type: 2}
@@ -2091,6 +2174,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2030879432}
   m_CullTransparentMesh: 1
+--- !u!114 &2030879436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2030879432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21ad56570a972174288e3b92ae92c914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _keyboardMouseText: Rotate the platform with 'W' 'A' 'S' 'D'
+  _gamepadText: Rotate the platform with 'L3'
+  _playStationText: 
 --- !u!1 &2112456499
 GameObject:
   m_ObjectHideFlags: 0
@@ -2153,3 +2251,4 @@ SceneRoots:
   - {fileID: 499320575}
   - {fileID: 39919287}
   - {fileID: 389559555}
+  - {fileID: 1814105145}

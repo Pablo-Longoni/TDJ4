@@ -204,6 +204,7 @@ GameObject:
   - component: {fileID: 279992289}
   - component: {fileID: 279992288}
   - component: {fileID: 279992287}
+  - component: {fileID: 279992290}
   m_Layer: 5
   m_Name: TutorialRock
   m_TagString: Untagged
@@ -231,7 +232,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press 'F' - 'Button West'                          to grab the rock
+  m_text: '          '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
   m_sharedMaterial: {fileID: 4262685260217511795, guid: 6d70f206e85d3d34b80bc5c1f252ed0f, type: 2}
@@ -329,6 +330,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 200}
   m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &279992290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279992286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21ad56570a972174288e3b92ae92c914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _keyboardMouseText: Press 'F' to grab the rock
+  _gamepadText: Press 'Button West' to grab the rock
+  _playStationText: 
 --- !u!1 &369414163 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3765178271566088681, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
@@ -1338,15 +1354,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.04
+      value: -23.9
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.699997
+      value: 3.7
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 23.24
+      value: 11.9
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1402,6 +1418,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1462363686}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1462363689}
   m_SourcePrefab: {fileID: 100100000, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
 --- !u!1 &1462363685 stripped
 GameObject:
@@ -1461,6 +1480,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ae68c26da7c81d84ba5495c40e0252dc, type: 3}
   m_PrefabInstance: {fileID: 1462363684}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1462363689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462363685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cabea4ff77780464aa0bc6a5a0a5ac65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rb: {fileID: 1462363687}
+  _groundCheck: {fileID: 1040307630}
+  _playerGrab: {fileID: 1376582007}
+  _limit: -70
+  _collisions: []
+  _killLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _groundRadius: 0.2
 --- !u!1001 &1475505628
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2374,6 +2417,7 @@ GameObject:
   - component: {fileID: 1849678699}
   - component: {fileID: 1849678698}
   - component: {fileID: 1849678697}
+  - component: {fileID: 1849678700}
   m_Layer: 5
   m_Name: TutorialRock2
   m_TagString: Untagged
@@ -2499,6 +2543,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 200}
   m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1849678700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849678696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21ad56570a972174288e3b92ae92c914, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _keyboardMouseText: Press 'F'' to release the rock
+  _gamepadText: Press 'Button West' to release the rock
+  _playStationText: 
 --- !u!1 &1878484310
 GameObject:
   m_ObjectHideFlags: 0
@@ -2552,6 +2611,56 @@ RectTransform:
   m_AnchoredPosition: {x: 143.08098, y: 50.21645}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1926516617
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1926516619}
+  - component: {fileID: 1926516618}
+  m_Layer: 0
+  m_Name: InputRestriction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1926516618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926516617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfb13af468b158740af9c3d7016a2013, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _initialAllowed: 2
+  _completionInput: 2
+  _unlockAfter: 11
+  _onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &1926516619
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926516617}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -78.5, y: 83.9, z: -82.21177}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1930177363
 GameObject:
   m_ObjectHideFlags: 0
@@ -15111,3 +15220,4 @@ SceneRoots:
   - {fileID: 1376582002}
   - {fileID: 1500434063}
   - {fileID: 2049778854}
+  - {fileID: 1926516619}
