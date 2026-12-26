@@ -556,18 +556,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fce5eba5bc2ab44daa042a9b1b45df0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _shouldRotate: 0
+  _rotationSpeed: 200
   _rotationTurn: 180
-  _canRotate: 1
   _rotateCooldown: 2
+  _shouldRotate: 0
+  _canRotate: 1
   _isInCooldown: 0
-  _cameraChange: {fileID: 0}
   _didRotate: 0
   isChildCube: 0
-  _outlineProperty: _OutlineScale
-  _outlineOnValue: 1.03
-  _outlineOffValue: 0
-  _pivotPoint: {fileID: 0}
+  _cameraChange: {fileID: 0}
 --- !u!64 &505706784
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6089,6 +6086,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3f884c56ff19fb4d8a936ce7233b992, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &853803767 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1276520162202558965, guid: 3f6850c954f7cb2439f14642eb136642, type: 3}
+  m_PrefabInstance: {fileID: 1571872218}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &853803768 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 348231197732979562, guid: 3f6850c954f7cb2439f14642eb136642, type: 3}
+  m_PrefabInstance: {fileID: 1571872218}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &853803769 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5854647362242935807, guid: 3f6850c954f7cb2439f14642eb136642, type: 3}
+  m_PrefabInstance: {fileID: 1571872218}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1024735557 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 766153962085932180, guid: 35cb957d61bbe2b4980952ce065be1d2, type: 3}
@@ -12802,6 +12814,22 @@ PrefabInstance:
       propertyPath: _currentTrans
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4023019975840672093, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+      propertyPath: _starIcons.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4023019975840672093, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+      propertyPath: '_starIcons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 853803769}
+    - target: {fileID: 4023019975840672093, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+      propertyPath: '_starIcons.Array.data[1]'
+      value: 
+      objectReference: {fileID: 853803768}
+    - target: {fileID: 4023019975840672093, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
+      propertyPath: '_starIcons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 853803767}
     - target: {fileID: 4154366200998034669, guid: 0adb64aeee7f51a4a9dca3691b9aa961, type: 3}
       propertyPath: m_LocalScale.x
       value: 1

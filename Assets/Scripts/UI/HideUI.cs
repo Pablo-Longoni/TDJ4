@@ -3,6 +3,7 @@ public class HideUI : MonoBehaviour
 {
     public GameObject[] _canvasUI;
     public bool _isHidden = false;
+    [SerializeField] private GameObject _infoLvl;
     void Start()
     {
         
@@ -41,5 +42,15 @@ public class HideUI : MonoBehaviour
         {
             go.SetActive(true);
         }
+    }
+
+    public void ShowInfoLvl()
+    {
+        _infoLvl.SetActive(true);
+    }
+
+    public void HideInfoLvl()
+    {
+        _infoLvl.SetActive(false);
     }
 }
