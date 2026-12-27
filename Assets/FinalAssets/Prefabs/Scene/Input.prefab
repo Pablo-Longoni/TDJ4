@@ -54,11 +54,19 @@ MonoBehaviour:
   groundCheckDistance: 0.6
   _playerAnimator: {fileID: 0}
   _playerTransformation: {fileID: 0}
+  _playerGrab: {fileID: 0}
   _input: {x: 0, y: 0, z: 0}
+  _movementBlocked: 0
   _currentCube: {fileID: 0}
-  _minimapCameraFollow: {fileID: 0}
   _groundCheck: {fileID: 0}
   _layerMask:
+    serializedVersion: 2
+    m_Bits: 4353
+  _playerCollider: {fileID: 0}
+  _stepHeight: 0.2
+  _stepDistance: 0.15
+  _stepSmooth: 0.1
+  _stepLayer:
     serializedVersion: 2
     m_Bits: 4353
 --- !u!114 &4578966117963673372

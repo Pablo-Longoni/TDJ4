@@ -15,21 +15,24 @@ public class PlayerMovement : MonoBehaviour
     public bool _movementBlocked = false;
     private CameraChange _cameraChange;
     public CubeRotation _currentCube;
-
+    private FigureHighlight _currentHighlight;
     private Transform _currentFigure;
     private string _minimapLayerName = "Enviroment";
     private string _defaultLayerName = "Default";
     [SerializeField] private Transform _groundCheck;
     [SerializeField] private LayerMask _layerMask;
 
+
+    [Header("Step Climbing")]
+    [SerializeField] private BoxCollider _playerCollider;
+    [SerializeField] private float _stepHeight = 0.2f;
+    [SerializeField] private float _stepDistance = 0.15f;
+    [SerializeField] private float _stepSmooth = 0.1f;
+    [SerializeField] private LayerMask _stepLayer;
     private void Awake()
     {
         _cameraChange = FindAnyObjectByType<CameraChange>();
         _playerGrab = FindAnyObjectByType<PlayerGrab>();
-    }
-    private void Start()
-    {
-        //  _currentCube.StartBlinking();
     }
 
     void Update()
@@ -43,7 +46,7 @@ public class PlayerMovement : MonoBehaviour
 
         CheckCurrentCube();
 
-        if (!_cameraChange._isIsometric && _currentCube._canRotate/* && _playerTransformation.CanTransform()*/)
+        if (!_cameraChange._isIsometric && _currentCube._canRotate)
         {
             Rotating();
         }
@@ -53,7 +56,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    void FixedUpdate()
+ /*   void FixedUpdate()
     {
         if (_movementBlocked)
         {
@@ -70,6 +73,34 @@ public class PlayerMovement : MonoBehaviour
             {
                 Look();
             }
+        }
+    }*/
+
+    void FixedUpdate()
+    {
+        if (_movementBlocked)
+        {
+            _input = Vector3.zero;
+
+            _rb.linearVelocity = new Vector3(
+                0f, _rb.linearVelocity.y, 0f
+            );
+
+            return;
+        }
+
+        GatherInput();
+        Move();
+
+        if (_cameraChange._isIsometric)
+        {
+            if (!_cameraChange._cinematicPlaying &&
+                !PlayerDash.IsAnyDashing)
+            {
+                HandleStep();
+            }
+
+            Look();
         }
     }
 
@@ -96,38 +127,7 @@ public class PlayerMovement : MonoBehaviour
             _input = rawInput.normalized;
         }
     }
-    /*
-        void Move()
-        {
-            if (PlayerDash.IsAnyDashing)
-                return;
-
-            if (_cameraChange._isIsometric)
-            {
-                if (_input != Vector3.zero && !_cameraChange._cinematicPlaying)
-                {
-                    Vector3 moveDir = _input * _speed;
-                    _rb.linearVelocity = new Vector3(moveDir.x, _rb.linearVelocity.y, moveDir.z);
-                    _playerAnimator.PlayAnimation("Walk");
-                }
-                else
-                {
-                    _rb.linearVelocity = new Vector3(0, _rb.linearVelocity.y, 0);
-                    _playerAnimator.PlayAnimation("Idle");
-                    Debug.Log("Idle");
-
-                }
-
-                _rb.constraints = RigidbodyConstraints.FreezeRotation;
-            }
-            else
-            {
-                _rb.linearVelocity = Vector3.zero;
-                _rb.constraints = RigidbodyConstraints.FreezeAll;
-            }
-        }
-        */
-
+  
     void Move()
     {
         if (PlayerDash.IsAnyDashing)
@@ -175,6 +175,69 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+
+    private void HandleStep()
+    {
+        if (_input == Vector3.zero)
+            return;
+
+        Vector3 direction = _input.normalized;
+
+        Bounds bounds = _playerCollider.bounds;
+
+        Vector3 lowerOrigin = new Vector3(
+            bounds.center.x,
+            bounds.min.y + 0.05f,
+            bounds.center.z
+        );
+
+        Vector3 upperOrigin = lowerOrigin
+            + Vector3.up * _stepHeight;
+
+        float distance = Mathf.Max(
+            bounds.extents.x,
+            bounds.extents.z
+        ) + _stepDistance;
+
+        bool obstacleBelow = Physics.Raycast(
+            lowerOrigin,
+            direction,
+            distance,
+            _stepLayer
+        );
+
+        bool obstacleAbove = Physics.Raycast(
+            upperOrigin,
+            direction,
+            distance,
+            _stepLayer
+        );
+
+        if (!obstacleBelow || obstacleAbove)
+            return;
+
+        Vector3 groundOrigin = upperOrigin
+            + direction * distance;
+
+        if (Physics.Raycast(
+            groundOrigin,
+            Vector3.down,
+            out RaycastHit hit,
+            _stepHeight,
+            _stepLayer))
+        {
+            float step = hit.point.y - bounds.min.y;
+
+            if (step > 0f && step <= _stepHeight)
+            {
+                Vector3 targetPosition = _rb.position
+                    + Vector3.up * (step + 0.01f);
+
+                _rb.MovePosition(targetPosition);
+            }
+        }
+    }
+
     public void Rotating()
     {
         if (_input == Vector3.zero) return;
@@ -204,7 +267,7 @@ public class PlayerMovement : MonoBehaviour
                 if (detectedCube != null)
                 {
                     _currentCube = detectedCube;
-                  //  _currentCube.StartBlinking();
+  
                 }
             }
 
@@ -217,7 +280,12 @@ public class PlayerMovement : MonoBehaviour
 
     void CheckCurrentCube()
     {
-        if (Physics.Raycast(_groundCheck.position, Vector3.down, out RaycastHit hit, groundCheckDistance, _layerMask))
+        if (Physics.Raycast(
+            _groundCheck.position,
+            Vector3.down,
+            out RaycastHit hit,
+            groundCheckDistance,
+            _layerMask))
         {
             CubeRotation detectedCube = hit.collider.GetComponent<CubeRotation>();
 
@@ -228,11 +296,29 @@ public class PlayerMovement : MonoBehaviour
 
             if (detectedCube != null && detectedCube != _currentCube)
             {
-            //    _currentCube?.StopOutline();
+                // Desactivar la figura anterior
+                if (_currentCube != null)
+                {
+                    _currentCube.SetCanRotate(false);
+                }
 
+                if (_currentHighlight != null)
+                {
+                    _currentHighlight.SetHighlight(false);
+                }
+
+                // Asignar la nueva figura
                 _currentCube = detectedCube;
 
-           //     _currentCube.StartOutline();
+                _currentHighlight = _currentCube.GetComponent<FigureHighlight>();
+
+                // Activar la nueva figura
+                _currentCube.SetCanRotate(true);
+
+                if (_currentHighlight != null)
+                {
+                    _currentHighlight.SetHighlight(true);
+                }
 
                 Debug.Log($"CURRENT CUBE: {_currentCube.name}");
             }

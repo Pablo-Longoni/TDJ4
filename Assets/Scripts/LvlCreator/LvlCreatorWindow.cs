@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using UnityEditor;
 using Unity.Cinemachine;
 using System.Collections.Generic;
@@ -180,11 +180,11 @@ public class LvlCreatorWindow : EditorWindow
                     Debug.Log("Se cargaron los campos en playerTrans");
                 }
 
-              /*  if (playerMove != null)
+              ////  if (playerMove != null)
                 {
                     playerMove._minimapCameraFollow = ui._minimapCameraFollow;
                     Debug.Log("Se cargaron los campos en playerMove");
-                }*/
+                }//// "volver a comentar"
 
                 if (teleport.Length > 0)
                 {
@@ -214,10 +214,10 @@ public class LvlCreatorWindow : EditorWindow
                     light._lightTransform = ui._lightTransform;
                 }
 
-              /*  if (deactivateCollider != null)
+              ///  if (deactivateCollider != null)
                 {
                     deactivateCollider._targetCollider = ui._deactivateCollider;
-                }*/
+                }////
 
                 if (flip != null)
                 {
@@ -225,8 +225,8 @@ public class LvlCreatorWindow : EditorWindow
                 }
             }
         }
-    }
-
+    }*/
+/*
     private void SwitchToCamera(string cameraName)
     {
         var vcam = GameObject.Find(cameraName)?.GetComponent<CinemachineCamera>();
@@ -255,3 +255,4 @@ public class LvlCreatorWindow : EditorWindow
 
 
 }
+*/
