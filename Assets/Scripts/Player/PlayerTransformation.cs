@@ -17,6 +17,7 @@ public class PlayerTransformation : MonoBehaviour
     public TextMeshProUGUI _textTrans;
 
     [Header("Feedback visual")]
+    [SerializeField] private GameObject[] _starIcons;  
     public Color _threeStarColor = Color.white;
     public Color _twoStarColor = Color.yellow;
     public Color _oneStarColor = Color.red;
@@ -79,28 +80,66 @@ public class PlayerTransformation : MonoBehaviour
         UpdateTransText();
     }
 
+ 
     private void UpdateTransText()
     {
         _textTrans.text = "Flips: " + _currentTrans;
-        
-        float flipPercentage = (float)_currentTrans / _totalAmountOfFlips;
 
-        if (flipPercentage <= 1f)
-        {
-            _textTrans.color = _threeStarColor;
-        }
-        else if (flipPercentage <= 1.5f)
-        {
-            _textTrans.color = _twoStarColor;
-        }
-        else 
-        {
-            _textTrans.color = _oneStarColor;
-        }
+        int starsToShow;
 
+        // Caso especial: niveles cuyo objetivo es 0 flips.
         if (_totalAmountOfFlips <= 0)
         {
+            if (_currentTrans == 0)
+            {
+                starsToShow = 3;
+            }
+            else if (_currentTrans == 1)
+            {
+                starsToShow = 2;
+            }
+            else
+            {
+                starsToShow = 1;
+            }
+        }
+        else
+        {
+            // Cantidad máxima de flips para conseguir 2 estrellas.
+            int twoStarMaxFlips = Mathf.Max( _totalAmountOfFlips + 1, Mathf.CeilToInt(_totalAmountOfFlips * 1.5f));
+
+            if (_currentTrans <= _totalAmountOfFlips)
+            {
+                starsToShow = 3;
+                _textTrans.color = _threeStarColor;
+            }
+            else if (_currentTrans <= twoStarMaxFlips)
+            {
+                starsToShow = 2;
+                _textTrans.color = _twoStarColor;
+            }
+            else
+            {
+                starsToShow = 1;
+                _textTrans.color = _oneStarColor;
+            }
+        }
+
+        // Actualizar color según las estrellas.
+        if (starsToShow == 3)
             _textTrans.color = _threeStarColor;
+        else if (starsToShow == 2)
+            _textTrans.color = _twoStarColor;
+        else
+            _textTrans.color = _oneStarColor;
+
+        UpdateStarIcons(starsToShow);
+    }
+    private void UpdateStarIcons(int starsToShow)
+    {
+        for (int i = 0; i < _starIcons.Length; i++)
+        {
+            _starIcons[i].SetActive(i < starsToShow);
         }
     }
 

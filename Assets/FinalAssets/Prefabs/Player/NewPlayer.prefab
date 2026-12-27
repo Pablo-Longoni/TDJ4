@@ -902,6 +902,13 @@ MonoBehaviour:
   _layerMask:
     serializedVersion: 2
     m_Bits: 4353
+  _playerCollider: {fileID: 6681324802509591356}
+  _stepHeight: 0.2
+  _stepDistance: 0.15
+  _stepSmooth: 0.1
+  _stepLayer:
+    serializedVersion: 2
+    m_Bits: 4353
 --- !u!114 &7483486598925776824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1006,6 +1013,7 @@ MonoBehaviour:
   _currentTrans: 0
   _cameraChange: {fileID: 0}
   _textTrans: {fileID: 0}
+  _starIcons: []
   _threeStarColor: {r: 1, g: 1, b: 1, a: 1}
   _twoStarColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   _oneStarColor: {r: 1, g: 0, b: 0, a: 1}
@@ -1031,6 +1039,7 @@ MonoBehaviour:
   isGrabbed: 0
   _canGrab: 0
   _playerAnimator: {fileID: 2247850963641750605}
+  _playerRoot: {fileID: 0}
 --- !u!114 &4507193146192517315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1117,10 +1126,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca31deb0ea18a654292ff93c2514c86f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _detectionRadius: 50
-  _interactionLayer:
-    serializedVersion: 2
-    m_Bits: 8192
 --- !u!1 &7512177444428323409
 GameObject:
   m_ObjectHideFlags: 0

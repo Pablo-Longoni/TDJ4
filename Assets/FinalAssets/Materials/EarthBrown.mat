@@ -30,17 +30,19 @@ Material:
   disabledShaderPasses:
   - MOTIONVECTORS
   - SRPDEFAULTUNLIT
-  m_LockedProperties: _CelExtraEnabled _FlatnessExtra _ShadowEdgeSize
+  m_LockedProperties: _CelExtraEnabled _FlatnessExtra _OutlineSpace _ShadowEdgeSize
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _CameraDistanceImpact: 0.311
+    - _CameraDistanceImpact: 0
     - _OutlineDepthOffset: 1
+    - _OutlineEnabled: 0
     - _OutlineScale: 1.03
     - _OutlineSpace: 1
     - _OutlineWidth: 0.5
+    - _VertexColorsEnabled: 0
     - _VertexExtrusionSmoothNormals: 1
     m_Colors:
     - _BaseColor: {r: 0.6320754, g: 0.41047502, b: 0.15801886, a: 1}

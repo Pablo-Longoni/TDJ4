@@ -26,6 +26,7 @@ public class CameraChange : MonoBehaviour
     [SerializeField] private ChangeScene _changeScene;
     private PlayerInputReader _input;
     private CubeRotation[] _cubeRotation;
+    private HideUI _hideUI;
 
     [Header("Domain settings")]
     [SerializeField] private GameObject _sphere;
@@ -43,10 +44,13 @@ public class CameraChange : MonoBehaviour
         _input = FindFirstObjectByType<PlayerInputReader>();
         _cameraBrain = _mainCamera.GetComponent<CinemachineBrain>();
         _cubeRotation = FindObjectsByType<CubeRotation>(FindObjectsSortMode.None);
+        _hideUI = FindFirstObjectByType<HideUI>();
     }
 
     void Start()
     {
+        _hideUI.Hide();
+        _hideUI.ShowInfoLvl();
         StartCoroutine(DelayedCinematicStart());
     }
 
@@ -176,6 +180,9 @@ public class CameraChange : MonoBehaviour
         currentState = SpaceBarState.Playing;
         _cameraBrain.DefaultBlend.Time = 1;
         _cinematicPlaying = false;
+
+        _hideUI.Show();
+        _hideUI.HideInfoLvl();
     }
 
     void SkipCinematic()
@@ -183,7 +190,11 @@ public class CameraChange : MonoBehaviour
         _cameraBrain.DefaultBlend.Time = 1;
         currentState = SpaceBarState.Playing;
         _cinematicCamera.Target = _isometricCamera.Target;
-        _cinematicPlaying = false; 
+        _cinematicPlaying = false;
+
+
+        _hideUI.Show();
+        _hideUI.HideInfoLvl();
     }
 
 
