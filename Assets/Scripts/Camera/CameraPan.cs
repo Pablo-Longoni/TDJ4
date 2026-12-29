@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 
-// Poner este script en el objeto Cameras.
+
 public class CameraPan : MonoBehaviour
 {
     [SerializeField] private CameraChange _cameraChange;
@@ -11,19 +11,20 @@ public class CameraPan : MonoBehaviour
     [Header("Desplazamiento vertical")]
     [SerializeField] private float mouseSensitivity = 0.3f;
     [SerializeField] private float stickSpeed = 8f;
-    [SerializeField] private float maxOffset = 60f;
+    [SerializeField] private float stickDeadZone = 0.3f;
+    [SerializeField] private float maxOffset = 5f;
     [SerializeField] private float returnSpeed = 10f;
 
     private InputAction _panAction;
+    private bool _panMode;
     private float _offsetY;
 
-    public bool IsPanning => _cameraChange._isIsometric && _panAction.IsPressed();
+
+    public bool IsPanning => _cameraChange._isIsometric && (_panMode || Input.GetMouseButton(1));
 
     private void Awake()
     {
-        _panAction = new InputAction("CameraPan", InputActionType.Button);
-        _panAction.AddBinding("<Gamepad>/buttonNorth");
-        _panAction.AddBinding("<Mouse>/rightButton");
+        _panAction = new InputAction("CameraPan", InputActionType.Button, "<Gamepad>/buttonNorth");
     }
 
     private void OnEnable() => _panAction.Enable();
@@ -32,20 +33,29 @@ public class CameraPan : MonoBehaviour
 
     private void Update()
     {
-        if (IsPanning)
+        if (_cameraChange._isIsometric)
         {
-            // Mando: stick izquierdo
-            if (Gamepad.current != null)
-                _offsetY += Gamepad.current.leftStick.y.ReadValue() * stickSpeed * Time.deltaTime;
 
-            // Ratón: arrastrar con clic derecho
+            if (_panAction.WasPressedThisFrame())
+                _panMode = !_panMode;
+
+
+            if (_panMode && Gamepad.current != null)
+            {
+                Vector2 stick = Gamepad.current.rightStick.ReadValue();
+                if (Mathf.Abs(stick.y) > stickDeadZone)
+                    _offsetY += stick.y * stickSpeed * Time.deltaTime;
+            }
+
+
             if (Input.GetMouseButton(1))
                 _offsetY -= Input.GetAxis("Mouse Y") * mouseSensitivity;
 
             _offsetY = Mathf.Clamp(_offsetY, -maxOffset, maxOffset);
         }
-        else if (!_cameraChange._isIsometric)
+        else
         {
+            _panMode = false;
             _offsetY = Mathf.MoveTowards(_offsetY, 0f, returnSpeed * Time.deltaTime);
         }
 
@@ -54,6 +64,7 @@ public class CameraPan : MonoBehaviour
 
     public void ResetPan()
     {
+        _panMode = false;
         _offsetY = 0f;
     }
 }

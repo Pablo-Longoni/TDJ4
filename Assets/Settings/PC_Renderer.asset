@@ -56,6 +56,26 @@ MonoBehaviour:
       restoreCamera: 1
       offset: {x: 0, y: 0, z: 0, w: 0}
       cameraFieldOfView: 60
+--- !u!114 &-193456176759036508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b00045f12942b46c698459096c89274e, type: 3}
+  m_Name: FullScreenPassRendererFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  injectionPoint: 550
+  fetchColorBuffer: 1
+  requirements: 1
+  passMaterial: {fileID: 2100000, guid: 43fdbd0aff0719e4f9acab808e450249, type: 2}
+  passIndex: 0
+  bindDepthStencilAttachment: 0
+  m_Version: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,7 +106,8 @@ MonoBehaviour:
   - {fileID: -1148929456270907589}
   - {fileID: 4146392520136830746}
   - {fileID: -7192421833677351650}
-  m_RendererFeatureMap: ad6b866f10d7b46c7977c82dfde9ca7e3b67fd2ebf2e0ef01aaf174e07f28a391ed5e50873622f9c
+  - {fileID: -193456176759036508}
+  m_RendererFeatureMap: ad6b866f10d7b46c7977c82dfde9ca7e3b67fd2ebf2e0ef01aaf174e07f28a391ed5e50873622f9ca425acd8a1b450fd
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
