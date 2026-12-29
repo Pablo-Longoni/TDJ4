@@ -64,6 +64,7 @@ GameObject:
   - component: {fileID: 3928916297619266733}
   - component: {fileID: 3139284316536422534}
   - component: {fileID: 873103680192603569}
+  - component: {fileID: 1356932506309679539}
   m_Layer: 0
   m_Name: Isometric Camera
   m_TagString: Untagged
@@ -218,6 +219,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33f6b4cb922275c45bcbf432b8321940, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1356932506309679539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1898540329693260991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44d70cc20219cd84593f67d248eafe36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Offset: {x: 0, y: 0, z: 0}
+  ApplyAfter: 1
+  PreserveComposition: 0
 --- !u!1 &3323658809114095200
 GameObject:
   m_ObjectHideFlags: 0
@@ -695,6 +711,7 @@ GameObject:
   - component: {fileID: 1024753246808917156}
   - component: {fileID: 4633860370455940182}
   - component: {fileID: 7784413263782739934}
+  - component: {fileID: 8735126899961329025}
   m_Layer: 0
   m_Name: Cameras
   m_TagString: Untagged
@@ -765,6 +782,24 @@ MonoBehaviour:
   _holdTimer: 0
   _holdDuration: 0.5
   currentState: 0
+--- !u!114 &8735126899961329025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6413829422372795224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91e1b793d33d3d42a14564961b43d8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _cameraChange: {fileID: 7784413263782739934}
+  _cameraOffset: {fileID: 1356932506309679539}
+  mouseSensitivity: 0.3
+  stickSpeed: 8
+  maxOffset: 60
+  returnSpeed: 10
 --- !u!1 &8761865367763129956
 GameObject:
   m_ObjectHideFlags: 0
